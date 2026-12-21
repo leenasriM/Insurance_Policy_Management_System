@@ -407,6 +407,8 @@ def load_customers():
     try:
        file = open("customers.txt", "r")
        for line in file:
+        if line.strip() == "":
+         continue
         data = line.strip().split("|")
         customers.append(data)
        file.close()
