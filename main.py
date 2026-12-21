@@ -435,6 +435,8 @@ def load_payments():
     try:
         file = open("payments.txt", "r")
         for line in file:
+            if line.strip() == "":
+                continue
             data = line.strip().split("|")
             amount = float(data[3])
             data[3] = amount

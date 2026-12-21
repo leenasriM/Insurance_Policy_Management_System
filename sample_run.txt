@@ -1,0 +1,98 @@
+P31 – INSURANCE POLICY MANAGEMENT SYSTEM
+SAMPLE PROGRAM EXECUTION
+
+1.MAIN MENU
+
+===== INSURANCE POLICY MANAGEMENT SYSTEM =====
+1. Register Customer
+2. Create Policy
+3. Record Payment
+4. Register Claim
+5. Search Customer Policies
+6. Display Payment History
+7. Display Claim Status
+8. Total Premiums Collected
+9. Exit
+Enter your choice: 9
+You selected: 9
+Thank you for using the Insurance Policy Management System!
+
+2.CUSTOMER REGISTRATION
+
+Enter your choice: 1
+You selected: 1
+Enter the Customer ID:C111
+Enter the name:Sanjay Kumar
+Enter the DOB:15-06-2001
+Enter the mobile number:9876543220
+Customer registered successfully
+
+3.POLICY CREATION
+
+Enter your choice: 2
+You selected: 2
+Enter the Policy ID: PL112
+Enter the Customer ID: C111
+Enter the type of insurance: LIFE
+Enter the coverage amount: 500000
+Enter the policy duration: 10
+Policy created successfully!
+Premium: 10000
+
+4.PREMIUM PAYMENT
+
+Enter your choice: 3
+You selected: 3
+Enter the Payment ID:PM211
+Enter the Policy ID:PL112
+Enter the payment date:21-12-2026
+Enter the payment amount:10000
+Payment recorded successfully
+
+5.INSURANCE CLAIM REGISTRATION
+
+Enter your choice: 4
+You selected: 4
+Enter the Claim ID:CL116
+Enter the Policy ID:PL112
+Enter the date:21-12-2026
+Enter the reason:Hospitalisation
+Enter the requested amount:25000
+Claim registered successfully
+
+6.SEARCH CUSTOMER POLICIES
+
+Enter your choice: 5
+You selected: 5
+Enter the Customer ID:C101
+PL101 HEALTH 500000 1 8500.0 ACTIVE
+PL102 HEALTH 400000 1 6800.0 ACTIVE
+PL103 HEALTH 300000 1 5100.0 ACTIVE
+PL104 HEALTH 200000 1 3400.0 ACTIVE
+
+7.DISPLAY PAYMENT HISTORY
+
+Enter your choice: 6
+You selected: 6
+Enter the Policy ID:PL102
+PM202 PL102 29-02-2024 6800.0 PAID
+
+8.DISPLAY CLAIM STATUS
+
+Enter your choice: 7
+You selected: 7
+Enter the Claim ID:CL109
+CL109 PL102 21-12-2026 Hospitalisation 10000.0 PENDING
+
+9.TOTAL PREMIUMS COLLECTED
+
+Enter your choice: 8
+You selected: 8
+Total premiums collected: 87900.0
+
+10.EXIT
+
+Enter your choice: 9
+You selected: 9
+Thank you for using the Insurance Policy Management System!
+
