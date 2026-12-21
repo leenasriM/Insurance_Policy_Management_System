@@ -25,62 +25,55 @@ class HealthInsurance(InsurancePolicy):
     def premium(self):
          health_premium = round(self.coverage * HEALTH_RATE)
          return health_premium
-    
-#Customer registration
-def register_customer():
-    customer_id = input("Enter the Customer ID: ")
-    name = input("Enter the name: ")
-    dob = input("Enter the DOB: ")
-    mobile = input("Enter the mobile number: ")
 
-    if customer_id == "" or name == "" or dob == "" or mobile == "":
-        print("All fields are required!")
-        return
-
-    date_parts = dob.split("-")
+#Date check
+def is_valid_date(text):
+    date_parts = text.split("-")
 
     if len(date_parts) != 3:
-        print("Invalid DOB format! Use DD-MM-YYYY")
-        return
+        return False
 
     day = date_parts[0]
     month = date_parts[1]
     year = date_parts[2]
 
     if not day.isdigit() or not month.isdigit() or not year.isdigit():
-        print("DOB must contain only numbers and hyphens!")
-        return
+        return False
 
     day = int(day)
     month = int(month)
     year = int(year)
 
-    if month < 1 or month > 12:
-        print("Invalid month!")
-        return
-
-    if day < 1 or day > 31:
-        print("Invalid day!")
-        return
-
-    if year < 1900 or year > 2026:
-        print("Invalid year!")
-        return
+    if month < 1 or month > 12 or year < 1900 or year > 2026:
+        return False
 
     if month == 2:
-            if year % 400 == 0 or (year % 4 == 0 and year % 100 != 0):
-                max_days = 29
-            else:
-                max_days = 28
+        if year % 400 == 0 or (year % 4 == 0 and year % 100 != 0):
+            max_days = 29
+        else:
+            max_days = 28
     elif month == 4 or month == 6 or month == 9 or month == 11:
-            max_days = 30
+        max_days = 30
     else:
-            max_days = 31
+        max_days = 31
+
+    return day >= 1 and day <= max_days
     
-    if day < 1 or day > max_days:
-            print("Invalid date!")
-            return
-    
+#Customer registration
+def register_customer():
+    customer_id = input("Enter the Customer ID: ").strip()
+    name = input("Enter the name: ").strip()
+    dob = input("Enter the DOB: ").strip()
+    mobile = input("Enter the mobile number: ").strip()
+
+    if customer_id == "" or name == "" or dob == "" or mobile == "":
+        print("All fields are required!")
+        return
+
+    if not is_valid_date(dob):
+        print("Invalid DOB! Use a real date in DD-MM-YYYY format")
+        return
+
     if len(mobile) != 10 or not mobile.isdigit():
         print("Mobile number must contain exactly 10 digits!")
         return
@@ -109,9 +102,9 @@ def register_customer():
 #Policy creation
 
 def create_policy():
-    policy_id = input("Enter the Policy ID: ")
-    customer_id = input("Enter the Customer ID: ")
-    insurance_type = input("Enter the type of insurance: ")
+    policy_id = input("Enter the Policy ID: ").strip()
+    customer_id = input("Enter the Customer ID: ").strip()
+    insurance_type = input("Enter the type of insurance: ").strip()
 
     if policy_id == "" or customer_id == "" or insurance_type == "":
         print("All fields are required!")
@@ -177,56 +170,20 @@ def create_policy():
 
 #Premium Payment Management
 def record_payment():
-    payment_id = input("Enter the Payment ID: ")
-    policy_id = input("Enter the Policy ID: ")
-    date = input("Enter the payment date: ")
-    amount = input("Enter the payment amount: ")
+    payment_id = input("Enter the Payment ID: ").strip()
+    policy_id = input("Enter the Policy ID: ").strip()
+    date = input("Enter the payment date: ").strip()
+    amount = input("Enter the payment amount: ").strip()
     paid_amount = 0
 
     if payment_id == "" or policy_id == "" or date == "" or amount == "":
         print("All fields are required!")
         return
 
-    date_parts = date.split("-")
-
-    if len(date_parts) != 3:
-        print("Invalid date format! Use DD-MM-YYYY")
+    if not is_valid_date(date):
+        print("Invalid date! Use a real date in DD-MM-YYYY format")
         return
-
-    day=date_parts[0]
-    month=date_parts[1]
-    year=date_parts[2]
-
-    if not day.isdigit() or not month.isdigit() or not year.isdigit():
-            print("Date must contain only numbers and hyphens!")
-            return
-
-    day = int(day)
-    month = int(month)
-    year = int(year)
-
-    if month < 1 or month > 12:
-            print("Invalid month!")
-            return
-    
-    if year < 1900 or year > 2026:
-            print("Invalid year!")
-            return
-    
-    if month == 2:
-                if year % 400 == 0 or (year % 4 == 0 and year % 100 != 0):
-                    max_days = 29
-                else:
-                    max_days = 28
-    elif month == 4 or month == 6 or month == 9 or month == 11:
-                max_days = 30
-    else:
-                max_days = 31
-        
-    if day < 1 or day > max_days:
-                print("Invalid date!")
-                return
-    
+       
     try:
        amount = float(amount)
     except ValueError:
@@ -273,11 +230,11 @@ def record_payment():
 
 #Insurance Claim Registration
 def register_claim():
-    claim_id = input("Enter the Claim ID: ")
-    policy_id = input("Enter the Policy ID: ")
-    date = input("Enter the date: ")
-    reason = input("Enter the reason: ")
-    requested_amount = input("Enter the requested amount: ")
+    claim_id = input("Enter the Claim ID: ").strip()
+    policy_id = input("Enter the Policy ID: ").strip()
+    date = input("Enter the date: ").strip()
+    reason = input("Enter the reason: ").strip()
+    requested_amount = input("Enter the requested amount: ").strip()
 
     if claim_id == "" or policy_id == "" or date == "" or reason == "" or requested_amount == "":
         print("All fields are required!")
@@ -292,44 +249,8 @@ def register_claim():
                     print("Claim ID already exists!")
                     return
                 
-    date_parts = date.split("-")
-    
-    if len(date_parts) != 3:
-        print("Invalid date format! Use DD-MM-YYYY")
-        return
-    
-    day=date_parts[0]
-    month=date_parts[1]
-    year=date_parts[2]
-    
-    if not day.isdigit() or not month.isdigit() or not year.isdigit():
-        print("Date must contain only numbers and hyphens!")
-        return
-    
-    day = int(day)
-    month = int(month)
-    year = int(year)
-    
-    if month < 1 or month > 12:
-        print("Invalid month!")
-        return
-        
-    if year < 1900 or year > 2026:
-        print("Invalid year!")
-        return
-        
-    if month == 2:
-        if year % 400 == 0 or (year % 4 == 0 and year % 100 != 0):
-            max_days = 29
-        else:
-            max_days = 28
-    elif month == 4 or month == 6 or month == 9 or month == 11:
-        max_days = 30
-    else:
-        max_days = 31
-            
-    if day < 1 or day > max_days:
-        print("Invalid date!")
+    if not is_valid_date(date):
+        print("Invalid date! Use a real date in DD-MM-YYYY format")
         return
    
     try:
@@ -363,7 +284,7 @@ def register_claim():
 
 #Search Customer Policies
 def search_customer_policies():
-    customer_id = input("Enter the Customer ID: ")
+    customer_id = input("Enter the Customer ID: ").strip()
     found = False
     for policy in policies:
         if policy[1] == customer_id:
@@ -374,7 +295,7 @@ def search_customer_policies():
 
 #Display Payment History
 def display_payment_history():
-    policy_id = input("Enter the Policy ID: ")
+    policy_id = input("Enter the Policy ID: ").strip()
     found = False
     for payment in payments:
         if payment[1] == policy_id:
@@ -385,7 +306,7 @@ def display_payment_history():
 
 #Display Claim Status
 def display_claim_status():
-    claim_id = input("Enter the Claim ID: ")
+    claim_id = input("Enter the Claim ID: ").strip()
     found = False
     for claim in claims:
         if claim[0] == claim_id:
@@ -481,7 +402,7 @@ def main():
      print("8. Total Premiums Collected")
      print("9. Exit")
 
-     choice = input("Enter your choice: ")
+     choice = input("Enter your choice: ").strip()
      print("You selected:", choice)
 
      if choice == "1":
@@ -507,46 +428,3 @@ def main():
         print("Invalid choice! Please enter a number between 1 and 9.")
             
 main()
-
-
-
-
-    
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
-
-
-
-
-
-
-
-                
-                
-            
-            
-               
-
-
-
-
-
-        
-
-
-
-
-
