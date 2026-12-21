@@ -28,10 +28,10 @@ class HealthInsurance(InsurancePolicy):
     
 #Customer registration
 def register_customer():
-    customer_id = input("Enter the Customer ID:")
-    name = input("Enter the name:")
-    dob = input("Enter the DOB:")
-    mobile = input("Enter the mobile number:")
+    customer_id = input("Enter the Customer ID: ")
+    name = input("Enter the name: ")
+    dob = input("Enter the DOB: ")
+    mobile = input("Enter the mobile number: ")
 
     if customer_id == "" or name == "" or dob == "" or mobile == "":
         print("All fields are required!")
@@ -177,10 +177,10 @@ def create_policy():
 
 #Premium Payment Management
 def record_payment():
-    payment_id = input("Enter the Payment ID:")
-    policy_id = input("Enter the Policy ID:")
-    date = input("Enter the payment date:")
-    amount = input("Enter the payment amount:")
+    payment_id = input("Enter the Payment ID: ")
+    policy_id = input("Enter the Policy ID: ")
+    date = input("Enter the payment date: ")
+    amount = input("Enter the payment amount: ")
     paid_amount = 0
 
     if payment_id == "" or policy_id == "" or date == "" or amount == "":
@@ -273,11 +273,11 @@ def record_payment():
 
 #Insurance Claim Registration
 def register_claim():
-    claim_id = input("Enter the Claim ID:")
-    policy_id = input("Enter the Policy ID:")
-    date = input("Enter the date:")
-    reason = input("Enter the reason:")
-    requested_amount = input("Enter the requested amount:")
+    claim_id = input("Enter the Claim ID: ")
+    policy_id = input("Enter the Policy ID: ")
+    date = input("Enter the date: ")
+    reason = input("Enter the reason: ")
+    requested_amount = input("Enter the requested amount: ")
 
     if claim_id == "" or policy_id == "" or date == "" or reason == "" or requested_amount == "":
         print("All fields are required!")
@@ -363,7 +363,7 @@ def register_claim():
 
 #Search Customer Policies
 def search_customer_policies():
-    customer_id = input("Enter the Customer ID")
+    customer_id = input("Enter the Customer ID: ")
     found = False
     for policy in policies:
         if policy[1] == customer_id:
@@ -374,7 +374,7 @@ def search_customer_policies():
 
 #Display Payment History
 def display_payment_history():
-    policy_id = input("Enter the Policy ID")
+    policy_id = input("Enter the Policy ID: ")
     found = False
     for payment in payments:
         if payment[1] == policy_id:
@@ -385,7 +385,7 @@ def display_payment_history():
 
 #Display Claim Status
 def display_claim_status():
-    claim_id = input("Enter the Claim ID")
+    claim_id = input("Enter the Claim ID: ")
     found = False
     for claim in claims:
         if claim[0] == claim_id:
