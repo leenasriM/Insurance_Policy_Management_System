@@ -151,7 +151,7 @@ def create_policy():
 
     try:
         coverage = int(input("Enter the coverage amount: "))
-        term = int(input("Enter the policy duration: ","years"))
+        term = int(input("Enter the policy duration: "))
     except ValueError:
         print("Please enter valid numbers!")
         return
@@ -389,10 +389,10 @@ def full_customer_report():
                             found = True
 
                             print("Claim ID:", claim[0])
-                            print("Date:", claim[1])
-                            print("Reason:", claim[2])
-                            print("Requested Amount:", claim[3])
-                            print("Claim Status:", claim[4])
+                            print("Date:", claim[2])
+                            print("Reason:", claim[3])
+                            print("Requested Amount:", claim[4])
+                            print("Claim Status:", claim[5])
 
                     if found == False:
                         print("No claim details found")
@@ -496,7 +496,8 @@ def main():
      print("6. Display Payment History")
      print("7. Display Claim Status")
      print("8. Total Premiums Collected")
-     print("9. Exit")
+     print("9. Full Customer Report")
+     print("10. Exit")
 
      choice = input("Enter your choice: ").strip()
      print("You selected:", choice)
@@ -518,9 +519,11 @@ def main():
      elif choice == "8":
         total_premiums_collected()
      elif choice == "9":
+        full_customer_report()
+     elif choice == "10":
         print("Thank you for using the Insurance Policy Management System!")
         break
      else:
-        print("Invalid choice! Please enter a number between 1 and 9.")
+        print("Invalid choice! Please enter a number between 1 and 10.")
             
 main()
