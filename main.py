@@ -4,6 +4,7 @@
 
 LIFE_RATE = 0.02
 HEALTH_RATE = 0.017
+VEHICLE_RATE = 0.023
 
 customers = []
 policies = []
@@ -25,6 +26,14 @@ class HealthInsurance(InsurancePolicy):
     def premium(self):
          health_premium = round(self.coverage * HEALTH_RATE)
          return health_premium
+class VehicleInsurance(InsurancePolicy):
+    def __init__(self, coverage):
+        super().__init__(coverage)
+    def premium(self):
+         vehicle_premium = round(self.coverage * VEHICLE_RATE)
+         return vehicle_premium
+
+
 
 #Date check
 def is_valid_date(text):
@@ -126,7 +135,7 @@ def create_policy():
 
     insurance_type = insurance_type.upper()
 
-    if insurance_type != "LIFE" and insurance_type != "HEALTH":
+    if insurance_type != "LIFE" and insurance_type != "HEALTH" and insurance_type != "VEHICLE":
         print("Invalid insurance type!")
         return
 
@@ -157,6 +166,10 @@ def create_policy():
 
     elif insurance_type == "HEALTH":
         policy = HealthInsurance(coverage)
+        premium = policy.premium()
+
+    elif insurance_type == "VEHICLE":
+        policy = VehicleInsurance(coverage)
         premium = policy.premium()
 
     policies.append([policy_id, customer_id, insurance_type, coverage, term, premium, "ACTIVE"])
