@@ -330,7 +330,7 @@ def display_claim_status():
 
 #Full customer report
 def full_customer_report():
-    customer_id = input("Enter the customer ID").strip()
+    customer_id = input("Enter the customer ID: ").strip()
 
     found = False
 
@@ -497,7 +497,7 @@ def main():
      print("7. Display Claim Status")
      print("8. Total Premiums Collected")
      print("9. Full Customer Report")
-     print("10. Exit")
+     print("10.Exit")
 
      choice = input("Enter your choice: ").strip()
      print("You selected:", choice)
