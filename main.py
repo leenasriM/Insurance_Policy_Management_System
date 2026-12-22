@@ -151,7 +151,7 @@ def create_policy():
 
     try:
         coverage = int(input("Enter the coverage amount: "))
-        term = int(input("Enter the policy duration: "))
+        term = int(input("Enter the policy duration: ","years"))
     except ValueError:
         print("Please enter valid numbers!")
         return
@@ -327,6 +327,89 @@ def display_claim_status():
             print(claim[0], claim[1], claim[2], claim[3], claim[4], claim[5])
     if found == False:
         print("No claim found with this Claim ID")
+
+#Full customer report
+def full_customer_report():
+    customer_id = input("Enter the customer ID").strip()
+
+    found = False
+
+    for customer in customers:
+        if customer[0] == customer_id:
+            found = True
+            print("\n========== FULL CUSTOMER REPORT ==========")
+            print("Customer ID:", customer[0])
+            print("Customer Name:", customer[1])
+            print("DOB:", customer[2])
+            print("Mobile Number:", customer[3])
+
+            total_premium = 0
+            total_paid = 0
+            found = False
+
+            print("\n========== INSURANCE POLICIES ==========")
+
+            for policy in policies:
+                if policy[1] == customer_id:
+                    found = True
+                    print("\nPolicy ID:", policy[0])
+                    print("Insurance Type:", policy[2])
+                    print("Coverage Amount:", policy[3])
+                    print("Policy Duration:", policy[4], "years")
+                    print("Premium:", policy[5])
+                    print("Policy Status:", policy[6])
+
+                    total_premium = total_premium + policy[5]
+
+                    print("\nPayment Details:")
+
+                    found = False
+
+                    for payment in payments:
+                        if payment[1] == policy[0]:
+                            found = True
+
+                            print("Payment ID:", payment[0])
+                            print("Payment Date:", payment[2])
+                            print("Amount:", payment[3])
+                            print("Payment Status:", payment[4])
+
+                            if payment[4] == "PAID":
+                                total_paid = total_paid + payment[3]
+
+                    if found == False:
+                        print("No payment records found")
+
+                    print("\nClaim Details")
+
+                    found = False
+
+                    for claim in claims:
+                        if claim[1] == policy[0]:
+                            found = True
+
+                            print("Claim ID:", claim[0])
+                            print("Date:", claim[1])
+                            print("Reason:", claim[2])
+                            print("Requested Amount:", claim[3])
+                            print("Claim Status:", claim[4])
+
+                    if found == False:
+                        print("No claim details found")
+
+            
+            if found == False:
+                print("No insurance policies found for this customer")
+
+            print("\n========== CUSTOMER SUMMARY ==========")
+            print("Total Premium:", total_premium)
+            print("Total Amount Paid:", total_paid)
+            print("Outstanding Amount:", total_premium - total_paid)
+
+            print("\n========== END OF REPORT ==========")
+
+        if found == False:
+            print("Customer not found!")
 
 #Calculate Total Premiums Collected
 def total_premiums_collected():
